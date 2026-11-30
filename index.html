@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sistema de controle de estoque offline-first — SoftInventory">
+  <meta name="theme-color" content="#0f766e">
+  <title>SoftInventory — Controle de Estoque</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <h1>📦 SoftInventory</h1>
+    <nav aria-label="Navegação principal">
+      <a href="#cadastro">Cadastro</a>
+      <a href="#estoque">Estoque</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Região de alertas (leitor de tela anuncia) -->
+    <section id="alertas" aria-live="polite" aria-atomic="true"></section>
+
+    <!-- ===== Cadastro ===== -->
+    <section id="cadastro" class="card" aria-labelledby="titulo-cadastro">
+      <h2 id="titulo-cadastro">Cadastrar Produto</h2>
+
+      <form id="formProduto" novalidate>
+        <div class="grid">
+          <div class="field">
+            <label for="codigo">Código <span aria-hidden="true">*</span></label>
+            <input type="text" id="codigo" name="codigo" required
+                   maxlength="50" autocomplete="off" aria-required="true">
+          </div>
+
+          <div class="field">
+            <label for="nome">Nome <span aria-hidden="true">*</span></label>
+            <input type="text" id="nome" name="nome" required
+                   maxlength="120" autocomplete="off" aria-required="true">
+          </div>
+
+          <div class="field">
+            <label for="categoria">Categoria</label>
+            <input type="text" id="categoria" name="categoria"
+                   maxlength="60" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label for="quantidade">Quantidade <span aria-hidden="true">*</span></label>
+            <input type="number" id="quantidade" name="quantidade" required
+                   min="0" step="1" inputmode="numeric" aria-required="true">
+          </div>
+
+          <div class="field">
+            <label for="precoCusto">Preço de custo (R$) <span aria-hidden="true">*</span></label>
+            <input type="number" id="precoCusto" name="precoCusto" required
+                   min="0" step="0.01" inputmode="decimal" aria-required="true">
+          </div>
+
+          <div class="field">
+            <label for="precoVenda">Preço de venda (R$) <span aria-hidden="true">*</span></label>
+            <input type="number" id="precoVenda" name="precoVenda" required
+                   min="0" step="0.01" inputmode="decimal" aria-required="true">
+          </div>
+
+          <div class="field">
+            <label for="validade">Validade</label>
+            <input type="date" id="validade" name="validade">
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn--primary">Cadastrar produto</button>
+          <button type="reset" class="btn btn--ghost">Limpar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== Estoque ===== -->
+    <section id="estoque" class="card" aria-labelledby="titulo-estoque">
+      <h2 id="titulo-estoque">Estoque</h2>
+
+      <div class="toolbar">
+        <label for="busca" class="sr-only">Buscar produto</label>
+        <input type="search" id="busca" placeholder="🔎 Buscar por código, nome ou categoria…"
+               aria-label="Buscar produto">
+
+        <div class="toolbar__actions">
+          <button type="button" id="exportar" class="btn btn--ghost">⬇ Exportar</button>
+          <button type="button" id="importar" class="btn btn--ghost">⬆ Importar</button>
+          <button type="button" id="imprimir" class="btn btn--ghost">🖨 Imprimir</button>
+          <input type="file" id="arquivoImport" accept=".json,application/json" hidden>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="tabelaEstoque">
+          <caption class="sr-only">Lista de produtos em estoque</caption>
+          <thead>
+            <tr>
+              <th scope="col">Código</th>
+              <th scope="col">Nome</th>
+              <th scope="col">Categoria</th>
+              <th scope="col" class="numeric">Qtd.</th>
+              <th scope="col" class="numeric">Custo</th>
+              <th scope="col" class="numeric">Venda</th>
+              <th scope="col">Validade</th>
+              <th scope="col">Ações</th>
+            </tr>
+          </thead>
+          <tbody><!-- preenchido via JS --></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>SoftInventory · dados armazenados localmente no seu navegador</p>
+  </footer>
+
+  <!-- ===== Diálogo de movimentação ===== -->
+  <dialog id="dlgMov" aria-labelledby="dlgTitulo">
+    <form method="dialog" id="formMov">
+      <h3 id="dlgTitulo">Movimentar estoque</h3>
+      <p id="dlgProduto" class="muted"></p>
+      <label for="dlgQtd">Quantidade</label>
+      <input type="number" id="dlgQtd" name="qtd" min="1" step="1" required inputmode="numeric">
+
+      <div class="form-actions">
+        <button type="button" value="cancel" id="dlgCancelar" class="btn btn--ghost">Cancelar</button>
+        <button type="submit" value="confirm" class="btn btn--primary">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== Container de toasts ===== -->
+  <div id="toasts" aria-live="assertive" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
