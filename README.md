@@ -7,7 +7,7 @@
 
 Aplicação web leve, *offline-first* e de baixo custo, desenvolvida para auxiliar pequenos comércios (mercearias, farmácias de bairro e lojas de conveniência) no controle operacional de estoque, mitigando rupturas e perdas por vencimento.
 
-🔗 [Acesse a Demonstração ao Vivo (Live Demo)](https://e-livam.github.io/Softinventory2.0/)
+🔗 [Acesse a Demonstração ao Vivo (Live Demo)]([https://e-livam.github.io/Softinventory2.0](https://e-livam.github.io/SoftInventory2.0/)/)
 
 ---
 
